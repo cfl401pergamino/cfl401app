@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFL 401 Dr. Julio Maiztegui</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const schoolData = {
+            nameLine1: "Centro de Formación Laboral 401",
+            nameLine2: "Dr. Julio Maiztegui",
+            address: "Alvear 2051 - Pergamino",
+            phones: ["2477624679", "02477-443425"],
+            instagramUrl: "https://www.instagram.com/cfl_n401drjuliomaiztegui/",
+            whatsappNumber: "5492477624679",
+            courses: [
+                { name: "Administración de Pymes", startDate: "02-mar-26", schedule: "Mar/Jue 12:10-15:10" },
+                { name: "Gestión de Redes Sociales", startDate: "02-mar-26", schedule: "Mar/Jue 18:00-20:40" },
+                { name: "Capacitación en Inteligencia Artificial", startDate: "14-jul-26", schedule: "Mar/Jue 18:00-20:40" },
+                { name: "Orientación Profesional", startDate: "16-nov-26", schedule: "Lun/Mié 18:00-20:40" },
+                { name: "Liquidador de Sueldos", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 13:00-16:00" },
+                { name: "Auxiliar Contable", startDate: "02-mar-26", schedule: "Mar/Jue 13:00-17:00" },
+                { name: "Pensamiento computacional", startDate: "02-mar-26", schedule: "Lun/Mié 08:20-11:20" },
+                { name: "Habilidades digitales", startDate: "12-may-26", schedule: "Lun/Mié 08:20-11:20" },
+                { name: "Diseño de página web", startDate: "02-mar-26", schedule: "Lun/Mié 08:20-11:20" },
+                { name: "Fotógrafo", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 13:30-17:30" },
+                { name: "Realizador de Piezas Gráficas/Audiovisuales", startDate: "02-mar-26", schedule: "Mar/Jue 08:00-11:20" },
+                { name: "Habilidades para emprender", startDate: "02-mar-26", schedule: "Mar/Jue 13:20-17:00" },
+                { name: "Programación web", startDate: "02-mar-26", schedule: "Lun/Mié 18:00-20:40" },
+                { name: "Electricista industrial", startDate: "02-mar-26", schedule: "Mar/Jue 16:00-21:00, Vie 16:00-18:00" },
+                { name: "Montador Electricista Domiciliario", startDate: "02-mar-26", schedule: "Mié/Vie 18:00-21:00" },
+                { name: "Reparador de Electrodomésticos", startDate: "02-mar-26", schedule: "Jue/Vie 13:00-16:40" },
+                { name: "Reparación de dispositivos móviles y celulares", startDate: "02-mar-26", schedule: "Lun/Vie 08:00-11:20" },
+                { name: "Técnicas de Micro soldadura SMD", startDate: "14-sep-26", schedule: "Lun/Vie 08:00-11:20" },
+                { name: "Soldador básico", startDate: "02-mar-26", schedule: "Lun/Mar 17:00-21:00" },
+                { name: "Soldador", startDate: "04-ago-26", schedule: "Lun/Mar 17:00-21:00" },
+                { name: "Cocinero", startDate: "02-mar-26", schedule: "Mar/Jue 08:00-12:20" },
+                { name: "Pastelero", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 12:00-16:20" },
+                { name: "Maestro/a Pizzero/a y Rotisero/a (NIDO)", startDate: "02-mar-26", schedule: "Lun/Mié 08:00-11:20", location: "Bombero Esquivel 2240" },
+                { name: "Elaboración de Alfajores Regionales (NIDO)", startDate: "29-sep-26", schedule: "Lun/Mié 08:00-11:20", location: "Bombero Esquivel 2240" },
+                { name: "Operadora/or en Elaboración de Conservas", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 08:00-10:40" },
+                { name: "Cocinero/a para Comedor Escolar", startDate: "03-oct-26", schedule: "Lun/Mié/Vie 08:00-10:40" },
+                { name: "Cocina Saludable (UTHGRA)", startDate: "02-mar-26", schedule: "Mar/Jue 08:40-12:00", location: "San Martín 837" },
+                { name: "Cocina Libre de Gluten (UTHGRA)", startDate: "16-jun-26", schedule: "Mar/Jue 08:40-12:00", location: "San Martín 837" },
+                { name: "Cocina Vegetariana (UTHGRA)", startDate: "28-ago-26", schedule: "Mar/Jue 08:40-12:00", location: "San Martín 837" },
+                { name: "Conservación de Alimentos (UTHGRA)", startDate: "02-mar-26", schedule: "Mar/Jue 12:00-15:00", location: "San Martín 837" },
+                { name: "Cocina del medio Oriente (UTHGRA)", startDate: "15-sep-26", schedule: "Mar/Jue 12:00-15:00", location: "San Martín 837" },
+                { name: "Cocina Vegetariana", startDate: "02-mar-26", schedule: "Mar/Jue 13:30-16:50" },
+                { name: "Cocina Saludable", startDate: "16-jun-26", schedule: "Mar/Jue 13:30-16:50" },
+                { name: "Cocina Libre de Gluten", startDate: "30-sep-26", schedule: "Mar/Jue 13:30-16:50" },
+                { name: "Maestro/a Pizzero/a y Rotisero/a", startDate: "02-mar-26", schedule: "Lun/Mié 17:00-20:40" },
+                { name: "BARISTA", startDate: "14-sep-26", schedule: "Lun/Mié 17:00-20:40" },
+                { name: "Guia de turismo local", startDate: "21-abr-26", schedule: "Mar/Jue 08:30-11:30" },
+                { name: "Coordinador/a Turístico", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 08:00-10:00" },
+                { name: "Auxiliar de Agentes de Viajes y Turismo", startDate: "04-ago-26", schedule: "Lun/Mié/Vie 08:00-10:00" },
+                { name: "Organizador/a de Operaciones Hoteleras", startDate: "23-sep-26", schedule: "Lun/Mié/Vie 08:00-10:00" },
+                { name: "Capacitación en Oratoria", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 10:00-12:00" },
+                { name: "Administración y Conducción de RRHH", startDate: "15-jun-26", schedule: "Lun/Mié/Vie 10:00-12:00" },
+                { name: "Barman", startDate: "02-mar-26", schedule: "Mar/Jue 18:45-21:25" },
+                { name: "MOLDERIA TEXTIL DIGITAL", startDate: "02-mar-26", schedule: "Lun/Mié/Vie 17:00-19:10", location: "Alvear 2051" },
+                { name: "GESTION, RECICLADO Y REUTILIZACION TEXTILES", startDate: "08-sep-26", schedule: "Lun/Mié/Vie 17:00-19:10", location: "Alvear 2051" },
+                { name: "Patronista y Confeccionista de Ropa de Bebé", startDate: "02-mar-26", schedule: "Mar/Jue 08:00-11:00", location: "Lagos 546" },
+                { name: "Confección de Traje de Baño", startDate: "18-ago-26", schedule: "Mar/Jue 08:00-11:00", location: "Lagos 546" },
+                { name: "Operador/a de Máquina Confección", startDate: "02-mar-26", schedule: "Mar/Jue 16:20-20:00", location: "Lagos 546" },
+                { name: "Alta Costura", startDate: "02-mar-26", schedule: "Lun/Mar/Jue 13:00-16:20", location: "Lagos 546" },
+                { name: "Confección a Medida (Modista/o)", startDate: "02-mar-26", schedule: "Mar/Jue/Vie 13:30-16:40", location: "Alvear 2051" },
+                { name: "Confección de Bolsos y Mochilas", startDate: "02-mar-26", schedule: "Mié/Vie 08:30-12:10", location: "Lagos 546" },
+                { name: "Asistente de Estudio Jurídico", startDate: "02-mar-26", schedule: "Lun/Mié 18:00-20:40" },
+                { name: "Orientación Profesional", startDate: "04-nov-26", schedule: "Lun/Mié/Vie 10:00-12:00" }
+            ]
+        };
+
+        const App = () => {
+            const [selectedCourse, setSelectedCourse] = useState(null);
+
+            return (
+                <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-10">
+                    <header className="bg-slate-900 text-white py-4 px-6 text-sm">
+                        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                            <div className="flex flex-col md:flex-row gap-4">
+                                <span>📍 {schoolData.address}</span>
+                                <span>📞 {schoolData.phones.join(" / ")}</span>
+                            </div>
+                            <div className="flex gap-4">
+                                <a href={schoolData.instagramUrl} target="_blank" className="text-emerald-400 font-bold">Instagram</a>
+                                <a href={`https://wa.me/${schoolData.whatsappNumber}`} target="_blank" className="text-white font-bold bg-emerald-600 px-3 py-1 rounded-full">WhatsApp</a>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="bg-white py-8 px-6 border-b text-center">
+                        <h1 className="text-3xl font-black">{schoolData.nameLine1}</h1>
+                        <h2 className="text-2xl font-bold text-slate-700">{schoolData.nameLine2}</h2>
+                    </div>
+
+                    <main className="max-w-5xl mx-auto px-4 py-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {schoolData.courses.map((c, i) => (
+                                <div key={i} className="bg-white p-5 rounded-xl border shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <h3 className="font-bold text-lg">{c.name}</h3>
+                                        <p className="text-xs text-slate-600 font-medium mt-1">{c.schedule}</p>
+                                        <p className="text-sm text-slate-500 mt-1">
+                                            Dirección: {c.location || schoolData.address}
+                                        </p>
+                                    </div>
+                                    <button onClick={() => setSelectedCourse(c)} className="mt-4 bg-slate-900 text-white px-5 py-2 rounded-lg font-bold text-sm w-full">Ver Detalle</button>
+                                </div>
+                            ))}
+                        </div>
+                    </main>
+
+                    {selectedCourse && (
+                        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+                            <div className="bg-white p-6 rounded-2xl max-w-sm w-full">
+                                <h2 className="font-bold text-xl mb-4">{selectedCourse.name}</h2>
+                                <p className="mb-2"><strong>Horario:</strong> {selectedCourse.schedule}</p>
+                                <p className="mb-2"><strong>Inicio:</strong> {selectedCourse.startDate}</p>
+                                <p className="mb-6"><strong>Dirección:</strong> {selectedCourse.location || schoolData.address}</p>
+                                <div className="space-y-3">
+                                    <a href={`https://wa.me/${schoolData.whatsappNumber}?text=Hola, quiero información sobre el curso: ${selectedCourse.name}`} target="_blank" className="block w-full py-3 bg-emerald-600 text-white text-center rounded-xl font-bold">Info por WhatsApp</a>
+                                    <a href="https://cursosipfl.trabajo.gba.gob.ar/login" target="_blank" className="block w-full py-3 bg-blue-600 text-white text-center rounded-xl font-bold">Preinscripción IPFL</a>
+                                    <button onClick={() => setSelectedCourse(null)} className="w-full py-2 bg-slate-200 text-slate-700 rounded-xl font-bold">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
